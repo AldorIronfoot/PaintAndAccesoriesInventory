@@ -21,6 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.aldorironfoot.paintaccesoriesinventory.ui.theme.PaintAccesoriesInventoryTheme
 
 class MainActivity : ComponentActivity() {
@@ -29,14 +33,31 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PaintAccesoriesInventoryTheme {
-                MainScreen()
+                AppNavigation()
             }
         }
     }
 }
 
 @Composable
-fun MainScreen() {
+fun AppNavigation() {
+    val navController = rememberNavController()
+
+    NavHost(navController = navController, startDestination = "home") {
+        composable("home") {
+            MainScreen(navController)
+        }
+        composable("check_paint") {
+            CheckPaintScreen(navController)
+        }
+        composable("inventory") {
+            InventoryScreen(navController)
+        }
+    }
+}
+
+@Composable
+fun MainScreen(navController: NavController) {
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
             modifier = Modifier
@@ -54,7 +75,7 @@ fun MainScreen() {
             )
 
             Button(
-                onClick = { /* TODO: Navigate to Check Paint */ },
+                onClick = { navController.navigate("check_paint") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
@@ -68,7 +89,7 @@ fun MainScreen() {
             Spacer(modifier = Modifier.height(20.dp))
 
             Button(
-                onClick = { /* TODO: Navigate to Inventory */ },
+                onClick = { navController.navigate("inventory") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
@@ -82,17 +103,45 @@ fun MainScreen() {
     }
 }
 
+@Composable
+fun CheckPaintScreen(navController: NavController) {
+    Scaffold { innerPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text("Search/Check Paint Logic Goes Here", style = MaterialTheme.typography.headlineSmall)
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Back")
+            }
+        }
+    }
+}
+
+@Composable
+fun InventoryScreen(navController: NavController) {
+    Scaffold { innerPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text("Inventory List Goes Here", style = MaterialTheme.typography.headlineSmall)
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Back")
+            }
+        }
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun MainScreenPreview() {
     PaintAccesoriesInventoryTheme {
-        MainScreen()
+        // We pass a dummy NavController for preview
+        MainScreen(rememberNavController())
     }
 }
-
-data class PaintItem(
-    val name: String,
-    val brand: String,
-    val quantity: Int,
-    val hexColor: Long = 0xFFFFFFFF // Default white
-)
