@@ -25,6 +25,8 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.aldorironfoot.paintaccesoriesinventory.screens.CheckPaintScreen
+import com.aldorironfoot.paintaccesoriesinventory.screens.InventoryScreen
 import com.aldorironfoot.paintaccesoriesinventory.ui.theme.PaintAccesoriesInventoryTheme
 
 class MainActivity : ComponentActivity() {
@@ -103,45 +105,10 @@ fun MainScreen(navController: NavController) {
     }
 }
 
-@Composable
-fun CheckPaintScreen(navController: NavController) {
-    Scaffold { innerPadding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text("Search/Check Paint Logic Goes Here", style = MaterialTheme.typography.headlineSmall)
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Back")
-            }
-        }
-    }
-}
-
-@Composable
-fun InventoryScreen(navController: NavController) {
-    Scaffold { innerPadding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text("Inventory List Goes Here", style = MaterialTheme.typography.headlineSmall)
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Back")
-            }
-        }
-    }
-}
-
 @Preview(showBackground = true)
 @Composable
 fun MainScreenPreview() {
     PaintAccesoriesInventoryTheme {
-        // We pass a dummy NavController for preview
         MainScreen(rememberNavController())
     }
 }
