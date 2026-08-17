@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Inventario de Pintura y Accesorios</string>
+
+    <!-- Home screen -->
+    <string name="home_title">Inventario de Pintura\ny Accesorios</string>
+    <string name="home_check_paint_button">¿Ya tengo esta pintura?</string>
+    <string name="home_check_inventory_button">Consultar mi inventario</string>
+
+    <!-- Shared actions / field labels -->
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_yes">Sí</string>
+    <string name="action_no">No</string>
+    <string name="action_ok">Aceptar</string>
+    <string name="label_barcode">Código de barras</string>
+    <string name="label_brand">Marca</string>
+    <string name="label_name">Nombre</string>
+    <string name="label_description">Descripción</string>
+    <string name="label_quantity">Cantidad</string>
+    <string name="label_value">Valor</string>
+    <string name="label_qty_short">Cant.</string>
+
+    <!-- Inventory screen -->
+    <string name="inventory_title">Inventario</string>
+    <string name="inventory_search_placeholder">Buscar por nombre</string>
+    <string name="cd_add_item">Añadir artículo</string>
+    <string name="cd_filters">Filtros</string>
+    <string name="cd_remove_filter">Quitar filtro</string>
+    <string name="cd_edit_item">Editar %1$s</string>
+    <string name="filter_chip_label">%1$s: %2$s</string>
+    <string name="no_items_found">No se encontraron artículos</string>
+    <string name="filter_add">Añadir filtro</string>
+    <string name="update_item_title">Actualizar artículo</string>
+    <string name="add_item_dialog_title">Añadir artículo</string>
+    <string name="cd_export_csv">Exportar a CSV</string>
+    <string name="cd_import_csv">Importar desde CSV</string>
+    <string name="toast_export_success">%1$d artículo(s) exportado(s) a CSV</string>
+    <string name="toast_export_failure">Error al exportar: %1$s</string>
+    <string name="toast_import_success">Importado: %1$d añadido(s), %2$d actualizado(s)</string>
+    <string name="toast_import_success_skipped">Importado: %1$d añadido(s), %2$d actualizado(s), %3$d fila(s) omitida(s)</string>
+    <string name="toast_import_failure">Error al importar: %1$s</string>
+
+    <!-- Check Paint screen -->
+    <string name="check_paint_title">Consultar pintura</string>
+    <string name="scan_frame_hint">Alinea el código de barras dentro del recuadro</string>
+    <string name="scan_gesture_hint">Pellizca para acercar · toca el código para enfocarlo</string>
+    <string name="cd_torch_on">Encender la luz</string>
+    <string name="cd_torch_off">Apagar la luz</string>
+    <string name="cd_lens_switch_to_main">Cambiar a la cámara principal</string>
+    <string name="cd_lens_switch_to_macro">Cambiar a la cámara macro</string>
+    <string name="zoom_ratio_label">%1$s×</string>
+    <string name="scan_too_close_hint">¿No lo lee? Sepáralo unos %1$s cm o más: esta cámara no enfoca más cerca.</string>
+    <string name="scan_confirming_hint">Leyendo el código… mantenlo quieto, se está comprobando dos veces.</string>
+    <string name="camera_permission_required_toast">Se requiere permiso de cámara</string>
+    <string name="camera_permission_not_granted">Permiso de cámara no concedido</string>
+    <string name="already_in_stock_title">Ya en existencia</string>
+    <string name="increment_unit_button">+1 unidad</string>
+    <string name="not_in_stock_title">Sin existencias</string>
+    <string name="not_in_stock_message">No tienes este artículo. ¿Deseas añadirlo?</string>
+    <string name="add_new_item_dialog_title">Añadir nuevo artículo</string>
+
+    <plurals name="already_have_units">
+        <item quantity="one">Ya tienes %d unidad de este artículo</item>
+        <item quantity="other">Ya tienes %d unidades de este artículo</item>
+    </plurals>
+</resources>

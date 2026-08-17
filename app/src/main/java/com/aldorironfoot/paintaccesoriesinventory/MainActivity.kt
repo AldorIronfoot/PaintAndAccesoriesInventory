@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -70,7 +71,7 @@ fun MainScreen(navController: NavController) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Paint & Accessories\nInventory",
+                text = stringResource(R.string.home_title),
                 style = MaterialTheme.typography.headlineLarge,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(bottom = 48.dp)
@@ -83,7 +84,7 @@ fun MainScreen(navController: NavController) {
                     .height(64.dp)
             ) {
                 Text(
-                    text = "Check if I already have the paint",
+                    text = stringResource(R.string.home_check_paint_button),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
@@ -97,7 +98,7 @@ fun MainScreen(navController: NavController) {
                     .height(64.dp)
             ) {
                 Text(
-                    text = "Check my existing inventory",
+                    text = stringResource(R.string.home_check_inventory_button),
                     style = MaterialTheme.typography.bodyLarge
                 )
             }
