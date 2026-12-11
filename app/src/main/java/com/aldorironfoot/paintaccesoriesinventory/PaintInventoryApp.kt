@@ -4,6 +4,7 @@ import android.app.Application
 import com.aldorironfoot.paintaccesoriesinventory.data.AppDatabase
 import com.aldorironfoot.paintaccesoriesinventory.data.CatalogLookup
 import com.aldorironfoot.paintaccesoriesinventory.data.ItemRepository
+import com.aldorironfoot.paintaccesoriesinventory.data.WishlistRepository
 
 /**
  * Holds the app-wide singletons (DB + repository). There's no DI framework (Hilt/Koin) in
@@ -13,6 +14,7 @@ import com.aldorironfoot.paintaccesoriesinventory.data.ItemRepository
 class PaintInventoryApp : Application() {
     val database: AppDatabase by lazy { AppDatabase.getInstance(this) }
     val itemRepository: ItemRepository by lazy { ItemRepository(database.itemDao()) }
+    val wishlistRepository: WishlistRepository by lazy { WishlistRepository(database.wishlistDao()) }
 
     override fun onCreate() {
         super.onCreate()

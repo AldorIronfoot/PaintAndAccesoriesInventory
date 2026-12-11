@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Python bytecode from tools/icon/generate_launcher_icons.py
+__pycache__/
+*.pyc

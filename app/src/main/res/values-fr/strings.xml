@@ -5,6 +5,15 @@
     <string name="home_title">Inventaire de Peinture\net Accessoires</string>
     <string name="home_check_paint_button">Ai-je déjà cette peinture ?</string>
     <string name="home_check_inventory_button">Consulter mon inventaire</string>
+    <string name="home_wishlists_button">Mes listes de souhaits</string>
+
+    <!-- Overflow menu -->
+    <string name="cd_more_options">Plus d\'options</string>
+    <string name="menu_about">À propos de moi et de l\'app</string>
+    <string name="menu_help">Questions et suggestions</string>
+    <string name="menu_donations">Dons</string>
+    <string name="link_open_failed">Impossible d\'ouvrir le lien : aucune app de cet appareil ne peut le gérer.</string>
+    <string name="email_open_failed">Impossible d\'ouvrir la messagerie : aucune app e-mail n\'est configurée sur cet appareil.</string>
 
     <!-- Shared actions / field labels -->
     <string name="action_save">Enregistrer</string>
@@ -13,6 +22,7 @@
     <string name="action_yes">Oui</string>
     <string name="action_no">Non</string>
     <string name="action_ok">OK</string>
+    <string name="action_delete">Supprimer</string>
     <string name="label_barcode">Code-barres</string>
     <string name="label_brand">Marque</string>
     <string name="label_name">Nom</string>
@@ -33,6 +43,10 @@
     <string name="filter_add">Ajouter un filtre</string>
     <string name="update_item_title">Modifier l\'article</string>
     <string name="add_item_dialog_title">Ajouter un article</string>
+    <string name="add_item_source_catalog">Du catalogue</string>
+    <string name="add_item_source_manual">À la main</string>
+    <string name="add_item_catalog_search_label">Rechercher par nom, marque ou code-barres</string>
+    <string name="add_item_no_catalog_matches">Rien dans le catalogue ne correspond.</string>
     <string name="cd_export_csv">Exporter en CSV</string>
     <string name="cd_import_csv">Importer depuis un CSV</string>
     <string name="toast_export_success">%1$d article(s) exporté(s) en CSV</string>
@@ -40,6 +54,33 @@
     <string name="toast_import_success">Importé : %1$d ajouté(s), %2$d mis à jour</string>
     <string name="toast_import_success_skipped">Importé : %1$d ajouté(s), %2$d mis à jour, %3$d ligne(s) ignorée(s)</string>
     <string name="toast_import_failure">Échec de l\'importation : %1$s</string>
+    <string name="toast_import_empty">Rien à importer : ce fichier ne contient aucune ligne lisible. Il lui faut au moins une colonne de noms de peinture.</string>
+
+    <!-- Aperçu d\'importation. Voir values/strings.xml pour la raison de ce ton. -->
+    <string name="import_preview_title">Vérifiez avant d\'importer</string>
+    <string name="import_preview_subtitle">%1$d ligne(s) lue(s), %2$d à importer. Touchez une ligne pour changer sa correspondance.</string>
+    <string name="import_preview_skipped">%1$d ligne(s) illisibles ont été écartées.</string>
+    <string name="import_preview_nothing_here">Rien dans ce groupe.</string>
+    <string name="import_preview_confirm">Importer %1$d</string>
+    <string name="import_filter_all">Toutes (%1$d)</string>
+    <string name="import_filter_review">À vérifier (%1$d)</string>
+    <string name="import_filter_unmatched">Sans correspondance (%1$d)</string>
+    <string name="import_filter_confident">Trouvées (%1$d)</string>
+    <string name="import_matching_progress">Lecture du fichier et comparaison avec le catalogue…</string>
+    <string name="import_row_source">Ligne %1$d : %2$s</string>
+    <string name="import_row_no_match">Introuvable dans le catalogue</string>
+    <string name="import_row_no_match_detail">Elle sera ajoutée telle quelle, sans code-barres : scanner le pot ne la retrouvera donc pas.</string>
+    <string name="import_row_change_hint">Touchez pour changer</string>
+    <string name="import_confidence_barcode">Code-barres · %1$d%%</string>
+    <string name="import_confidence_code">Référence · %1$d%%</string>
+    <string name="import_confidence_name">Nom · %1$d%%</string>
+    <string name="import_confidence_manual">Choisie par vous</string>
+    <string name="import_confidence_none">Sans correspondance</string>
+    <string name="import_picker_title">De quelle peinture s\'agit-il ?</string>
+    <string name="import_picker_keep_as_typed">La garder telle qu\'elle est dans mon fichier</string>
+    <string name="import_picker_suggestions">Correspondances les plus proches</string>
+    <string name="import_picker_catalogue">Tout le reste</string>
+    <string name="import_picker_score">%1$d%%</string>
 
     <!-- Check Paint screen -->
     <string name="check_paint_title">Vérifier la peinture</string>
@@ -59,6 +100,86 @@
     <string name="not_in_stock_title">Rupture de stock</string>
     <string name="not_in_stock_message">Vous n\'avez pas cet article. Voulez-vous l\'ajouter ?</string>
     <string name="add_new_item_dialog_title">Ajouter un nouvel article</string>
+
+    <!-- About screen -->
+    <string name="about_title">À propos de moi et de l\'app</string>
+    <!-- TODO texte provisoire : à remplacer par le texte réel. Répercuter dans values et values-es. -->
+    <!-- DRAFT: translation of the English draft. Re-translate once the author settles the
+         final English wording in values/strings.xml. -->
+    <string name="about_body">Bonjour — je suis Aldor. Je peins des figurines depuis 2020 : surtout du Warhammer 40,000, un peu d\'Age of Sigmar, et beaucoup d\'impressions en résine tirées de jeux vidéo et de films.\n\nComme la plupart des gens qui peignent, j\'ai fini avec plus de peinture que de mémoire. Ça m\'est arrivé avec l\'AK White Grey, puis avec le Vallejo Metallic Medium : achetés deux fois parce que, devant le rayon, j\'étais incapable de me rappeler ce qu\'il y avait déjà à la maison.\n\nJ\'ai d\'abord regardé les apps existantes. L\'essentiel était derrière un péage, et le reste noyé sous des fonctions dont je n\'avais pas besoin, alors j\'en ai fait une plus simple qui fait exactement ce dont j\'avais besoin.\n\nScannez un pot et elle vous dit si cette peinture est déjà sur votre étagère et combien vous en avez. Elle contient %1$s peintures, réparties entre %2$s. Ce qu\'elle ne reconnaît pas, vous l\'ajoutez à la main une fois et c\'est retenu ensuite. Vous pouvez aussi tenir des listes d\'envies pour un schéma de couleurs ou un projet, et exporter tout l\'inventaire en CSV.\n\nRien ne quitte votre téléphone. Le catalogue est constitué à la main et n\'est pas parfait : si vous trouvez un code-barres qui manque ou qui se trompe, dites-le-moi et je le corrigerai. C\'est la chose la plus utile que vous puissiez m\'envoyer.</string>
+
+    <string name="list_separator">, </string>
+    <string name="list_last_separator"> et </string>
+    <string name="about_instagram_button">Suivre sur Instagram</string>
+
+    <!-- Écran questions et suggestions -->
+    <string name="help_title">Questions et suggestions</string>
+    <string name="help_faq_heading">Questions fréquentes</string>
+    <string name="help_suggestions_heading">Suggestions</string>
+    <string name="faq_q_brands">Quelles marques sont reconnues automatiquement ?</string>
+    <string name="faq_a_brands">Pour l\'instant : %1$s. La reconnaissance n\'est pas parfaite : vérifiez que le résultat correspond bien à l\'article que vous avez en main.</string>
+    <string name="faq_q_other_brands">Puis-je ajouter d\'autres marques ?</string>
+    <string name="faq_a_other_brands">Oui. Tout ce qui porte un code-barres convient, présent au catalogue ou non — scannez-le, remplissez une fois le nom, la description et la couleur, et c\'est retenu ensuite. Cela vaut pour les marques hors de la liste ci-dessus, et pour ce qui n\'est pas de la peinture.</string>
+    <string name="faq_q_slow">Cela prend beaucoup de temps. Que se passe-t-il ?</string>
+    <string name="faq_a_slow">Certains codes-barres sont simplement plus longs à reconnaître que d\'autres. Un peu de patience : j\'y travaille pour accélérer les choses !</string>
+
+    <!-- Moitié suggestions de l'écran d'aide -->
+    <string name="feedback_body">Vous avez trouvé un code-barres que l\'app ne reconnaît pas, rencontré un bug, ou pensé à quelque chose qui l\'améliorerait ? Ça m\'intéresse.\n\nInstagram est le moyen le plus rapide de me joindre ; l\'e-mail convient mieux aux rapports détaillés et permet de joindre une photo de l\'étiquette.</string>
+    <string name="feedback_instagram_button">M\'écrire sur Instagram</string>
+    <string name="feedback_email_button">M\'envoyer un e-mail</string>
+    <string name="feedback_email_subject">Inventaire de Peinture et Accessoires — suggestions</string>
+    <string name="feedback_contact_details">Ou me contacter directement : Instagram %1$s · %2$s</string>
+
+    <!-- Donations screen -->
+    <string name="donations_title">Dons</string>
+    <string name="donations_body">Cette app est le projet d\'une seule personne, réalisé sur mon temps libre entre deux séances de peinture, et gratuit pour tout le monde.\n\nSi elle vous a évité d\'acheter deux fois le même pot de peinture, un petit don aide à compenser les heures que j\'y consacre et permet de continuer à ajouter des nouveautés. Aucune obligation, et merci d\'y avoir simplement pensé.</string>
+    <string name="donations_paypal_button">Faire un don avec PayPal</string>
+
+    <!-- Wish lists -->
+    <string name="wishlists_title">Listes de souhaits</string>
+    <string name="wishlists_empty">Aucune liste pour l\'instant. Créez-en une pour une recette de peinture ou un projet, puis ajoutez-y les peintures nécessaires.</string>
+    <string name="cd_create_wishlist">Créer une liste de souhaits</string>
+    <string name="cd_rename_wishlist">Renommer %1$s</string>
+    <string name="cd_delete_wishlist">Supprimer %1$s</string>
+    <string name="wishlist_create_title">Nouvelle liste de souhaits</string>
+    <string name="wishlist_rename_title">Renommer la liste</string>
+    <string name="wishlist_name_label">Nom</string>
+    <string name="wishlist_name_placeholder">p. ex. Recette Ultramarines</string>
+    <string name="wishlist_delete_title">Supprimer la liste ?</string>
+    <string name="wishlist_delete_message">« %1$s » et les peintures qu\'elle contient seront supprimées. Votre inventaire n\'est pas touché.</string>
+    <string name="wishlist_empty">Cette liste est vide. Ajoutez des peintures depuis le catalogue, depuis votre inventaire, ou saisissez à la main une marque que le catalogue ne couvre pas.</string>
+    <string name="wishlist_still_needed">%1$d sur %2$d encore à acheter</string>
+    <string name="wishlist_in_stock">Déjà en stock</string>
+    <string name="wishlist_source_manual">Ajouté à la main</string>
+    <string name="cd_add_paint_to_wishlist">Ajouter une peinture</string>
+    <string name="cd_remove_from_wishlist">Retirer %1$s de cette liste</string>
+    <string name="cd_find_to_buy">Trouver %1$s à acheter</string>
+
+    <!-- Wish lists: adding a paint -->
+    <string name="wishlist_add_paint_title">Ajouter une peinture</string>
+    <string name="wishlist_source_catalog">Catalogue</string>
+    <string name="wishlist_source_inventory">Mon inventaire</string>
+    <string name="wishlist_search_label">Rechercher par nom ou marque</string>
+    <string name="wishlist_no_catalog_matches">Aucune peinture du catalogue ne correspond. Essayez moins de mots, ou ajoutez-la à la main.</string>
+    <string name="wishlist_no_inventory_matches">Rien dans votre inventaire ne correspond.</string>
+    <string name="wishlist_add_manually">Ajouter à la main</string>
+    <string name="wishlist_brand_placeholder">p. ex. Citadel, Green Stuff World</string>
+    <string name="wishlist_barcode_optional">Code-barres (facultatif)</string>
+    <string name="cd_add_paint_named">Ajouter %1$s</string>
+    <string name="wishlist_added_toast">%1$s ajouté à la liste</string>
+    <string name="wishlist_already_on_list_toast">%1$s est déjà dans cette liste</string>
+    <string name="wishlist_name_required_toast">Donnez d\'abord un nom à la peinture</string>
+
+    <!-- Voir values/strings.xml : le domaine et l\'identifiant d\'affiliation sont par langue à dessein. -->
+    <string name="store_search_domain">www.amazon.fr</string>
+    <string name="store_affiliate_tag"></string>
+    <string name="store_affiliate_disclosure">Les liens d\'achat peuvent me rapporter une petite commission, sans surcoût pour vous.</string>
+
+    <plurals name="wishlist_paint_count">
+        <item quantity="one">%d peinture</item>
+        <item quantity="many">%d de peintures</item>
+        <item quantity="other">%d peintures</item>
+    </plurals>
 
     <plurals name="already_have_units">
         <item quantity="one">Vous avez déjà %d unité de cet article</item>

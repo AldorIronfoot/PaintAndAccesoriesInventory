@@ -38,6 +38,13 @@ android {
     }
 }
 
+// Room writes the schema of each version to app/schemas. Hand-written migrations have to
+// match it exactly or Room refuses to open an upgraded database, so keeping these checked in
+// is what makes that verifiable.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

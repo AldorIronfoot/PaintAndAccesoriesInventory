@@ -25,6 +25,15 @@ interface ItemDao {
     @Query("SELECT * FROM items WHERE barcode = :barcode LIMIT 1")
     suspend fun getByBarcode(barcode: String): ItemEntity?
 
+    /**
+     * Identity for a row that has no barcode -- a CSV import that the catalogue could not
+     * match, where brand+name is all there is to go on. COLLATE NOCASE because the two sides
+     * are a person's spelling and a past import's, and "Matt Black" and "matt black" are the
+     * same pot of paint.
+     */
+    @Query("SELECT * FROM items WHERE brand = :brand COLLATE NOCASE AND name = :name COLLATE NOCASE LIMIT 1")
+    suspend fun getByBrandAndName(brand: String, name: String): ItemEntity?
+
     /** Insert: adds a new item, returns the generated internalId. */
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(item: ItemEntity): Long

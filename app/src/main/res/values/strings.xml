@@ -5,6 +5,15 @@
     <string name="home_title">Paint &amp; Accessories\nInventory</string>
     <string name="home_check_paint_button">Do I already have the paint?</string>
     <string name="home_check_inventory_button">Check my existing inventory</string>
+    <string name="home_wishlists_button">My wish lists</string>
+
+    <!-- Overflow menu -->
+    <string name="cd_more_options">More options</string>
+    <string name="menu_about">About me &amp; the app</string>
+    <string name="menu_help">FAQ &amp; suggestions</string>
+    <string name="menu_donations">Donations</string>
+    <string name="link_open_failed">Couldn\'t open the link — no app on this device can handle it.</string>
+    <string name="email_open_failed">Couldn\'t open a mail app — no email app is set up on this device.</string>
 
     <!-- Shared actions / field labels -->
     <string name="action_save">Save</string>
@@ -13,6 +22,7 @@
     <string name="action_yes">Yes</string>
     <string name="action_no">No</string>
     <string name="action_ok">OK</string>
+    <string name="action_delete">Delete</string>
     <string name="label_barcode">Barcode</string>
     <string name="label_brand">Brand</string>
     <string name="label_name">Name</string>
@@ -33,6 +43,10 @@
     <string name="filter_add">Add filter</string>
     <string name="update_item_title">Update item</string>
     <string name="add_item_dialog_title">Add item</string>
+    <string name="add_item_source_catalog">From catalogue</string>
+    <string name="add_item_source_manual">By hand</string>
+    <string name="add_item_catalog_search_label">Search by name, brand or barcode</string>
+    <string name="add_item_no_catalog_matches">Nothing in the catalogue matches that.</string>
     <string name="cd_export_csv">Export to CSV</string>
     <string name="cd_import_csv">Import from CSV</string>
     <string name="toast_export_success">Exported %1$d item(s) to CSV</string>
@@ -40,6 +54,38 @@
     <string name="toast_import_success">Imported: %1$d added, %2$d updated</string>
     <string name="toast_import_success_skipped">Imported: %1$d added, %2$d updated, %3$d row(s) skipped</string>
     <string name="toast_import_failure">Import failed: %1$s</string>
+    <string name="toast_import_empty">Nothing to import — that file has no rows this app can read. It needs at least a column of paint names.</string>
+
+    <!--
+      Import preview. An imported file rarely has barcodes in it, so each row is matched to the
+      catalogue by brand and name and scored; these strings are how that score is explained.
+      The wording is deliberately plain about doubt ("looks like", "no match") rather than
+      confident, because the whole screen exists so the user catches what the matcher got wrong.
+    -->
+    <string name="import_preview_title">Check before importing</string>
+    <string name="import_preview_subtitle">%1$d row(s) read, %2$d set to import. Tap a row to change what it matched.</string>
+    <string name="import_preview_skipped">%1$d row(s) couldn\'t be read at all and were left out.</string>
+    <string name="import_preview_nothing_here">Nothing in this group.</string>
+    <string name="import_preview_confirm">Import %1$d</string>
+    <string name="import_filter_all">All (%1$d)</string>
+    <string name="import_filter_review">Check these (%1$d)</string>
+    <string name="import_filter_unmatched">No match (%1$d)</string>
+    <string name="import_filter_confident">Matched (%1$d)</string>
+    <string name="import_matching_progress">Reading the file and matching it against the catalogue…</string>
+    <string name="import_row_source">Row %1$d: %2$s</string>
+    <string name="import_row_no_match">Not found in the catalogue</string>
+    <string name="import_row_no_match_detail">It will be added exactly as your file has it, without a barcode — so scanning the bottle won\'t find it.</string>
+    <string name="import_row_change_hint">Tap to change</string>
+    <string name="import_confidence_barcode">Barcode match · %1$d%%</string>
+    <string name="import_confidence_code">Code match · %1$d%%</string>
+    <string name="import_confidence_name">Name match · %1$d%%</string>
+    <string name="import_confidence_manual">Picked by you</string>
+    <string name="import_confidence_none">No match</string>
+    <string name="import_picker_title">Which paint is this?</string>
+    <string name="import_picker_keep_as_typed">Keep it as my file has it</string>
+    <string name="import_picker_suggestions">Closest matches</string>
+    <string name="import_picker_catalogue">Everything else</string>
+    <string name="import_picker_score">%1$d%%</string>
 
     <!-- Check Paint screen -->
     <string name="check_paint_title">Check Paint</string>
@@ -59,6 +105,105 @@
     <string name="not_in_stock_title">Not in stock</string>
     <string name="not_in_stock_message">You don\'t have this item. Do you want to add it?</string>
     <string name="add_new_item_dialog_title">Add new item</string>
+
+    <!-- About screen -->
+    <string name="about_title">About me &amp; the app</string>
+    <!-- DRAFT awaiting the author's final wording. Every claim here is checkable against the
+         app itself (the brand list and the count come from assets/StandardPaintCatalog.csv).
+         Nothing personal is asserted beyond "one person who paints miniatures". When this is
+         rewritten, mirror the change in values-es and values-fr, and re-check the count. -->
+    <string name="about_body">Hi — I\'m Aldor. I\'ve been painting miniatures since 2020: mostly Warhammer 40,000, some Age of Sigmar, and a steady run of resin prints from games and films.\n\nLike most people who paint, I ended up with more paint than memory. It caught me out with AK White Grey, and again with Vallejo Metallic Medium — both bought twice because, standing in the shop, I could not remember what was already on the shelf at home.\n\nI looked at the apps already out there first. The useful parts sat behind a paywall, and the rest was buried under features I had no use for, so I built something plainer that does the one thing I actually needed.\n\nScan a bottle and it tells you whether that paint is already on your shelf and how many you have. It ships knowing %1$s paints from %2$s. Anything it does not recognise, add by hand once and it is remembered from then on. You can also keep wish lists for a colour scheme or a project, and export the whole inventory to CSV.\n\nNothing leaves your phone. The catalogue is put together by hand and it is not perfect — if you find a barcode it misses or gets wrong, tell me and I will fix it. That is the most useful thing you can send me.</string>
+
+    <!-- Joining words for a prose list of brands, built in catalogBrandList(). Separate
+         resources because "and" / "y" / "et" are not interchangeable. -->
+    <string name="list_separator">, </string>
+    <string name="list_last_separator"> and </string>
+    <string name="about_instagram_button">Follow on Instagram</string>
+    <string name="about_instagram_url" translatable="false">https://www.instagram.com/aldor_ironpainter/</string>
+
+    <!-- FAQ &amp; suggestions screen. These were two destinations until they were merged;
+         the faq_* and feedback_* names are kept because they still describe their own halves. -->
+    <string name="help_title">FAQ &amp; suggestions</string>
+    <string name="help_faq_heading">Frequently asked</string>
+    <string name="help_suggestions_heading">Suggestions</string>
+    <string name="faq_q_brands">Which brands are recognised automatically?</string>
+    <!-- %1$s is the brand list, filled from the bundled catalogue at render time. -->
+    <string name="faq_a_brands">Right now: %1$s. Recognition is not perfect, so please check that the result really matches the item in your hand.</string>
+    <string name="faq_q_other_brands">Can I add other brands?</string>
+    <string name="faq_a_other_brands">Yes. Anything with a barcode can go in, catalogue or not — scan it, fill in the name, description and colour once, and it is remembered from then on. That covers brands outside the list above, and items that are not paint at all.</string>
+    <string name="faq_q_slow">It\'s taking a long time. What\'s happening?</string>
+    <string name="faq_a_slow">Some barcodes simply take longer to recognise than others. Please be patient — making this faster is a work in progress!</string>
+
+    <!-- Suggestions half of the help screen -->
+    <string name="feedback_body">Found a barcode the app doesn\'t recognise, hit a bug, or thought of something that would make this better? I\'d like to hear it.\n\nInstagram is the quickest way to reach me; email suits longer reports, and lets you attach a photo of the label.</string>
+    <string name="feedback_instagram_button">Message me on Instagram</string>
+    <string name="feedback_email_button">Send me an email</string>
+    <string name="feedback_email_subject">Paint &amp; Accessories Inventory — feedback</string>
+    <string name="feedback_contact_details">Or reach me by hand: Instagram %1$s · %2$s</string>
+    <!-- ig.me/m/<handle> is Instagram's direct-message link for an account. -->
+    <string name="feedback_instagram_url" translatable="false">https://ig.me/m/aldor_ironpainter</string>
+    <string name="feedback_instagram_handle" translatable="false">@aldor_ironpainter</string>
+    <string name="feedback_email_address" translatable="false">aldor.ironpainter@outlook.com</string>
+
+    <!-- Donations screen -->
+    <string name="donations_title">Donations</string>
+    <string name="donations_body">This app is a one-person project, built in my spare time between painting sessions and free for everyone to use.\n\nIf it has saved you from buying the same bottle of paint twice, a small donation helps cover the hours that go into it and keeps new features coming. There is no obligation at all — and thank you for even considering it.</string>
+    <string name="donations_paypal_button">Donate with PayPal</string>
+    <string name="donations_paypal_url" translatable="false">https://www.paypal.me/AldorIronfoot</string>
+
+    <!-- Wish lists -->
+    <string name="wishlists_title">Wish lists</string>
+    <string name="wishlists_empty">No wish lists yet. Create one for a paint recipe or a project, then fill it with the paints it needs.</string>
+    <string name="cd_create_wishlist">Create wish list</string>
+    <string name="cd_rename_wishlist">Rename %1$s</string>
+    <string name="cd_delete_wishlist">Delete %1$s</string>
+    <string name="wishlist_create_title">New wish list</string>
+    <string name="wishlist_rename_title">Rename wish list</string>
+    <string name="wishlist_name_label">Name</string>
+    <string name="wishlist_name_placeholder">e.g. Ultramarines recipe</string>
+    <string name="wishlist_delete_title">Delete wish list?</string>
+    <string name="wishlist_delete_message">"%1$s" and the paints on it will be deleted. Your inventory is not affected.</string>
+    <string name="wishlist_empty">Nothing on this list yet. Add paints from the catalogue, from your inventory, or type in a brand the catalogue doesn\'t cover.</string>
+    <string name="wishlist_still_needed">%1$d of %2$d still to buy</string>
+    <string name="wishlist_in_stock">Already in stock</string>
+    <string name="wishlist_source_manual">Added by hand</string>
+    <string name="cd_add_paint_to_wishlist">Add a paint</string>
+    <string name="cd_remove_from_wishlist">Remove %1$s from this list</string>
+    <string name="cd_find_to_buy">Find %1$s to buy</string>
+
+    <!-- Wish lists: adding a paint -->
+    <string name="wishlist_add_paint_title">Add a paint</string>
+    <string name="wishlist_source_catalog">Catalogue</string>
+    <string name="wishlist_source_inventory">My inventory</string>
+    <string name="wishlist_search_label">Search by name or brand</string>
+    <string name="wishlist_no_catalog_matches">No paints in the catalogue match that. Try fewer words, or add it by hand.</string>
+    <string name="wishlist_no_inventory_matches">Nothing in your inventory matches that.</string>
+    <string name="wishlist_add_manually">Add by hand</string>
+    <string name="wishlist_brand_placeholder">e.g. Citadel, Green Stuff World</string>
+    <string name="wishlist_barcode_optional">Barcode (optional)</string>
+    <string name="cd_add_paint_named">Add %1$s</string>
+    <string name="wishlist_added_toast">%1$s added to the list</string>
+    <string name="wishlist_already_on_list_toast">%1$s is already on this list</string>
+    <string name="wishlist_name_required_toast">Give the paint a name first</string>
+
+    <!--
+      Where the "find this to buy" links point, and the affiliate tag to append.
+
+      Both are per-locale on purpose: affiliate programmes issue a separate tag per
+      marketplace, and a tag for one marketplace earns nothing on another. Leave the tag empty
+      and the links are plain product searches that work but earn nothing — which is the
+      default until a programme has approved the app for in-app use. Filling it in is also
+      what makes store_affiliate_disclosure appear, since a link that earns commission has to
+      say so.
+    -->
+    <string name="store_search_domain">www.amazon.com</string>
+    <string name="store_affiliate_tag"></string>
+    <string name="store_affiliate_disclosure">Shopping links may earn me a small commission, at no extra cost to you.</string>
+
+    <plurals name="wishlist_paint_count">
+        <item quantity="one">%d paint</item>
+        <item quantity="other">%d paints</item>
+    </plurals>
 
     <plurals name="already_have_units">
         <item quantity="one">You already have %d unit of this item</item>

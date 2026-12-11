@@ -3,6 +3,7 @@ package com.aldorironfoot.paintaccesoriesinventory.screens
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -34,6 +36,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -59,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.aldorironfoot.paintaccesoriesinventory.R
+import com.aldorironfoot.paintaccesoriesinventory.data.CatalogProduct
 import com.aldorironfoot.paintaccesoriesinventory.data.ItemEntity
 import com.aldorironfoot.paintaccesoriesinventory.viewmodel.CsvEvent
 import com.aldorironfoot.paintaccesoriesinventory.viewmodel.FilterField
@@ -73,6 +77,10 @@ fun InventoryScreen(
     val items by viewModel.items.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
     val filters by viewModel.filters.collectAsState()
+    val catalogQuery by viewModel.catalogQuery.collectAsState()
+    val catalogResults by viewModel.catalogResults.collectAsState()
+    val importPreview by viewModel.importPreview.collectAsState()
+    val importInProgress by viewModel.importInProgress.collectAsState()
     val context = LocalContext.current
 
     var showFilterPanel by remember { mutableStateOf(false) }
@@ -99,10 +107,12 @@ fun InventoryScreen(
     val importSuccessTemplate = stringResource(R.string.toast_import_success)
     val importSuccessSkippedTemplate = stringResource(R.string.toast_import_success_skipped)
     val importFailureTemplate = stringResource(R.string.toast_import_failure)
+    val importEmptyMessage = stringResource(R.string.toast_import_empty)
 
     LaunchedEffect(Unit) {
         viewModel.csvEvents.collect { event ->
             val message = when (event) {
+                is CsvEvent.ImportEmpty -> importEmptyMessage
                 is CsvEvent.ExportSuccess -> String.format(exportSuccessTemplate, event.count)
                 is CsvEvent.ExportFailure -> String.format(exportFailureTemplate, event.message)
                 is CsvEvent.ImportSuccess -> if (event.skipped > 0) {
@@ -138,7 +148,12 @@ fun InventoryScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     modifier = Modifier.weight(1f)
                 )
-                IconButton(onClick = { importLauncher.launch("*/*") }) {
+                IconButton(
+                    onClick = { importLauncher.launch("*/*") },
+                    // Reading and matching a few hundred rows takes a moment; a second tap
+                    // meanwhile would stage a second import over the top of the first.
+                    enabled = !importInProgress
+                ) {
                     Icon(Icons.Default.FileUpload, contentDescription = stringResource(R.string.cd_import_csv))
                 }
                 IconButton(onClick = { exportLauncher.launch("paint_inventory.csv") }) {
@@ -194,6 +209,16 @@ fun InventoryScreen(
                 }
             }
 
+            if (importInProgress) {
+                Spacer(modifier = Modifier.height(8.dp))
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                Text(
+                    text = stringResource(R.string.import_matching_progress),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
             Spacer(modifier = Modifier.height(16.dp))
 
             // Table header
@@ -231,11 +256,31 @@ fun InventoryScreen(
 
     if (showAddDialog) {
         AddItemDialog(
-            onDismiss = { showAddDialog = false },
+            catalogQuery = catalogQuery,
+            catalogResults = catalogResults,
+            onCatalogQueryChange = viewModel::onCatalogQueryChange,
+            onDismiss = {
+                showAddDialog = false
+                // Leaving the query behind would greet the next open with a stale search.
+                viewModel.onCatalogQueryChange("")
+            },
             onConfirm = { barcode, brand, description, name, quantity ->
                 viewModel.addItem(barcode, brand, description, name, quantity)
                 showAddDialog = false
+                viewModel.onCatalogQueryChange("")
             }
+        )
+    }
+
+    importPreview?.let { preview ->
+        ImportPreviewDialog(
+            preview = preview,
+            onSetIncluded = viewModel::setCandidateIncluded,
+            onSetMatch = viewModel::setCandidateMatch,
+            onSetQuantity = viewModel::setCandidateQuantity,
+            onSearchCatalog = viewModel::searchCatalogProducts,
+            onConfirm = viewModel::confirmImport,
+            onCancel = viewModel::cancelImport
         )
     }
 }
@@ -376,11 +421,24 @@ private fun InventoryRow(item: ItemEntity, onSave: (ItemEntity) -> Unit) {
     }
 }
 
+/**
+ * Which half of the add form is showing.
+ *
+ * [CATALOG] is a shortcut, not a replacement: it fills the same fields [MANUAL] exposes and
+ * then hands over to it, so hand entry stays reachable for the brands and one-offs the bundled
+ * catalogue doesn't cover.
+ */
+private enum class AddItemMode { CATALOG, MANUAL }
+
 @Composable
 private fun AddItemDialog(
+    catalogQuery: String,
+    catalogResults: List<CatalogProduct>,
+    onCatalogQueryChange: (String) -> Unit,
     onDismiss: () -> Unit,
     onConfirm: (barcode: String, brand: String, description: String, name: String, quantity: Int) -> Unit
 ) {
+    var mode by remember { mutableStateOf(AddItemMode.CATALOG) }
     var barcode by remember { mutableStateOf("") }
     var brand by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
@@ -392,22 +450,78 @@ private fun AddItemDialog(
         title = { Text(stringResource(R.string.add_item_dialog_title)) },
         text = {
             Column {
-                OutlinedTextField(value = barcode, onValueChange = { barcode = it }, label = { Text(stringResource(R.string.label_barcode)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = brand, onValueChange = { brand = it }, label = { Text(stringResource(R.string.label_brand)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.label_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text(stringResource(R.string.label_description)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = quantity,
-                    onValueChange = { newValue -> if (newValue.all { it.isDigit() }) quantity = newValue },
-                    label = { Text(stringResource(R.string.label_quantity)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.fillMaxWidth()
-                )
+                SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    AddItemMode.entries.forEachIndexed { index, entry ->
+                        SegmentedButton(
+                            selected = mode == entry,
+                            onClick = { mode = entry },
+                            shape = SegmentedButtonDefaults.itemShape(index, AddItemMode.entries.size)
+                        ) {
+                            Text(
+                                stringResource(
+                                    when (entry) {
+                                        AddItemMode.CATALOG -> R.string.add_item_source_catalog
+                                        AddItemMode.MANUAL -> R.string.add_item_source_manual
+                                    }
+                                )
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+
+                if (mode == AddItemMode.CATALOG) {
+                    OutlinedTextField(
+                        value = catalogQuery,
+                        onValueChange = onCatalogQueryChange,
+                        label = { Text(stringResource(R.string.add_item_catalog_search_label)) },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    if (catalogResults.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.add_item_no_catalog_matches),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        // Bounded: a LazyColumn inside an AlertDialog has no height of its own
+                        // to measure against, and would otherwise try to grow past the screen.
+                        LazyColumn(modifier = Modifier.heightIn(max = 260.dp)) {
+                            items(catalogResults, key = { it.barcode }) { product ->
+                                CatalogPickRow(product) {
+                                    // Fill the form and hand over to it rather than saving
+                                    // outright: quantity still needs a value, and the user may
+                                    // want to correct the catalogue's wording first.
+                                    barcode = product.barcode
+                                    brand = product.brand
+                                    name = product.name
+                                    description = product.description
+                                    mode = AddItemMode.MANUAL
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    OutlinedTextField(value = barcode, onValueChange = { barcode = it }, label = { Text(stringResource(R.string.label_barcode)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = brand, onValueChange = { brand = it }, label = { Text(stringResource(R.string.label_brand)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text(stringResource(R.string.label_name)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(value = description, onValueChange = { description = it }, label = { Text(stringResource(R.string.label_description)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = quantity,
+                        onValueChange = { newValue -> if (newValue.all { it.isDigit() }) quantity = newValue },
+                        label = { Text(stringResource(R.string.label_quantity)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         },
         confirmButton = {
@@ -424,4 +538,41 @@ private fun AddItemDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         }
     )
+}
+
+/**
+ * One catalogue row in the add-item picker.
+ *
+ * The barcode is shown, and shown prominently, because here it is the thing being chosen: a
+ * paint can carry several EANs and only the one printed on the bottle in hand is the right
+ * one to store, since that is what a later scan of that bottle will produce. This is the exact
+ * opposite of the wish list, which never uses the barcode and so collapses those rows away.
+ */
+@Composable
+private fun CatalogPickRow(product: CatalogProduct, onPick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onPick)
+            .padding(vertical = 8.dp)
+    ) {
+        Text(text = product.name, style = MaterialTheme.typography.bodyLarge)
+        val subtitle = listOf(product.brand, product.description)
+            .filter { it.isNotBlank() }
+            .joinToString(" · ")
+        if (subtitle.isNotBlank()) {
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Text(
+            text = product.barcode,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalDivider()
+    }
 }
